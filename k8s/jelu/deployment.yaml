@@ -22,7 +22,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: jelu
-          image: ghcr.io/chivta/jelu:dcd75d092de519807e0dedceff712a7e19c647f4
+          image: ghcr.io/chivta/jelu:cc7f4bb10dad2d44bc946a77894bfe7e95b0219b
           ports:
             - name: http
               containerPort: 11111
