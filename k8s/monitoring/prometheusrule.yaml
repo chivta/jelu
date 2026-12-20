@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: jelu
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: jelu
+      rules:
+        - alert: JeluDown
+          expr: probe_success{instance="https://jelu.chivtar.dev"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "jelu.chivtar.dev недоступний понад 5 хвилин"

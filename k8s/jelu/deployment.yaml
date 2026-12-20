@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jelu
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: jelu
+  template:
+    metadata:
+      labels:
+        app: jelu
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: jelu
+          image: ghcr.io/chivta/jelu:placeholder
+          ports:
+            - name: http
+              containerPort: 11111
+          env:
+            - name: HOME
+              value: /tmp
+            - name: JELU_DATABASE_PATH
+              value: /data/database/
+            - name: JELU_FILES_IMAGES
+              value: /data/files/images/
+            - name: JELU_FILES_IMPORTS
+              value: /data/files/imports/
+          startupProbe:
+            httpGet:
+              path: /api/v1/setup/status
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /api/v1/setup/status
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/v1/setup/status
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 384Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: jelu-data
+        - name: tmp
+          emptyDir: {}

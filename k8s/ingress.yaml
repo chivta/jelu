@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jelu
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: jelu.chivtar.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jelu
+                port:
+                  name: http
