@@ -37,6 +37,8 @@ spec:
               value: /data/files/imports/
             - name: JELU_LUCENE_DATADIRECTORY
               value: /data/lucene/
+            - name: JELU_LUCENE_INDEXANALYZER_MINGRAM
+              value: "3"
           startupProbe:
             httpGet:
               path: /api/v1/setup/status
