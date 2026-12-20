@@ -35,6 +35,8 @@ spec:
               value: /data/files/images/
             - name: JELU_FILES_IMPORTS
               value: /data/files/imports/
+            - name: JELU_LUCENE_DATADIRECTORY
+              value: /data/lucene/
           startupProbe:
             httpGet:
               path: /api/v1/setup/status
